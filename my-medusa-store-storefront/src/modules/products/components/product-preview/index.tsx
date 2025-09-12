@@ -28,6 +28,15 @@ export default async function ProductPreview({
     product,
   })
 
+  const ingredientValues: string[] = (() => {
+    const ing: any = (product as any)?.ingredient
+    if (!ing) return []
+    const values_i18n = ing.values_i18n as Record<string, unknown> | undefined
+    if (!values_i18n || typeof values_i18n !== "object") return []
+    const en = (values_i18n["en"] || values_i18n[Object.keys(values_i18n)[0] || ""]) as unknown
+    return Array.isArray(en) ? (en as string[]) : []
+  })()
+
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">
@@ -41,11 +50,19 @@ export default async function ProductPreview({
           <Text className="text-ui-fg-subtle" data-testid="product-title">
             {product.title}
           </Text>
+          <div className="text-ui-fg-subtle" data-testid="product-category">
+            {product.categories?.map((category) => category.name).join(", ")}
+          </div>
           <div className="flex items-center gap-x-2">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
         </div>
-      </div>
+        {ingredientValues.length > 0 && (
+          <div className="txt-compact-small text-ui-fg-subtle mt-1" data-testid="product-ingredients">
+            {ingredientValues.join(", ")}
+          </div>
+        )}
+      </div>  
     </LocalizedClientLink>
   )
 }

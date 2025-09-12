@@ -5,6 +5,7 @@ export const PackagingModel = model.define("packaging", {
   sellable_unit_name: model.text(),
   sellable_unit_count: model.number(),
   sellable_unit_count_type: model.text(),
+  sellable_unit_per_case: model.number(),
   sellable_unit_weight: model.number(),
   sellable_unit_weight_uom: model.text(),
   sellable_unit_dimensions_uom: model.text(),

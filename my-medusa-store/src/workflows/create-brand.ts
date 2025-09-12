@@ -35,9 +35,22 @@ export type CreateBrandStepInput = {
 export const createBrandStep = createStep(
   "create-brand-step",
   async (input: CreateBrandStepInput, { container }) => {
+    if (!input) {
+      return new StepResponse(undefined, undefined)
+    }
     const brandModuleService: BrandModuleService = container.resolve(BRAND_MODULE)
-    const brand = await brandModuleService.createBrands(input)
-    return new StepResponse(brand, brand.id)
+    const created = await brandModuleService.createBrands(input)
+    let brand = Array.isArray(created) ? created[0] : created
+
+    // Fallback: if service didn't return the created entity, fetch it
+    if (!brand || !(brand as any)?.id) {
+      const found = await brandModuleService.listBrands(
+        { name: input.name },
+        { take: 1, order: { created_at: "DESC" as const } }
+      )
+      brand = found?.[0]
+    }
+    return new StepResponse(brand, brand?.id)
   },
   async (id: string, { container }) => {
     const brandModuleService: BrandModuleService = container.resolve(BRAND_MODULE)
@@ -50,7 +63,7 @@ export type CreateBrandWorkflowInput = CreateBrandStepInput
 export const createBrandWorkflow = createWorkflow(
   "create-brand-workflow",
   (input: CreateBrandWorkflowInput) => {
-    createBrandStep(input)
-    return new WorkflowResponse({})
+    const brand = createBrandStep(input)
+    return new WorkflowResponse(brand)
   }
 )

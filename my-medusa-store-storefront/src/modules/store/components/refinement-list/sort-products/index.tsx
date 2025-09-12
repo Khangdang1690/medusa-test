@@ -23,6 +23,14 @@ const sortOptions = [
     value: "price_desc",
     label: "Price: High -> Low",
   },
+  {
+    value: "category_asc",
+    label: "Category: A -> Z",
+  },
+  {
+    value: "category_desc",
+    label: "Category: Z -> A",
+  }
 ]
 
 const SortProducts = ({

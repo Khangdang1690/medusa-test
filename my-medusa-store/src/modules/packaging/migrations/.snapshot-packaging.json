@@ -42,6 +42,15 @@
           "nullable": false,
           "mappedType": "text"
         },
+        "sellable_unit_per_case": {
+          "name": "sellable_unit_per_case",
+          "type": "integer",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "mappedType": "integer"
+        },
         "sellable_unit_weight": {
           "name": "sellable_unit_weight",
           "type": "integer",

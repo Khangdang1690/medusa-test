@@ -16,7 +16,6 @@ module.exports = defineConfig({
   modules: [
     { resolve: "./src/modules/brand" },
     { resolve: "./src/modules/packaging" },
-    { resolve: "./src/modules/publish" },
     { resolve: "./src/modules/traceability" },
     { resolve: "./src/modules/shipping" },
     { resolve: "./src/modules/stock" },
